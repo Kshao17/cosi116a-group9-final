@@ -12,7 +12,7 @@ function showTooltip(event, info) {
     html += `<br>Share of total: ${d3.format(".1%")(info.share)}`;
   }
   if (info.rank !== undefined) {
-    html += `<br>Rank: #${info.rank}`;
+    html += `<br>Rank among 8 selected agencies: #${info.rank}`;
   }
 
   tooltip.html(html).style("opacity", 1);

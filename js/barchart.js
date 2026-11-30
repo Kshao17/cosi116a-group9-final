@@ -84,7 +84,7 @@ function barChart() {
       .on("mouseout", hideTooltip);
 
     bars.interrupt("update")
-      .attr("fill", (d) => (d.year === state.selectedYear ? (agency === null ? "#4E79A7" : AGENCY_COLOR(agency)) : FADED_GRAY))
+      .attr("fill", (d) => (d.year === state.selectedYear ? (agency === null ? "#444" : AGENCY_COLOR(agency)) : FADED_GRAY))
       .transition("update").duration(duration)
       .attr("x", (d) => x(d.year))
       .attr("y", (d) => y(d.netCost))

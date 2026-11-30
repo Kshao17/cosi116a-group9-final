@@ -28,6 +28,9 @@
 <!-- Main page content -->
 
 <body>
+  <!-- Fork me on GitHub banner -->
+  <span id="forkongithub"><a href="https://github.com/Kshao17/cosi116a-group9-final">Fork me on GitHub</a></span>
+
   <nav class="navbar bg-white border-bottom" aria-label="Main navigation">
     <div class="container-fluid page-shell d-flex flex-wrap gap-3 py-2">
       <a class="navbar-brand fw-bold" href="#">Federal Net Cost</a>
@@ -63,12 +66,12 @@
       It answers three main questions:</p>
     <ul>
       <li>Which agencies make up the largest share of federal net cost in a given year?</li>
-      <li>How have agency rankings changed from FY2016 to FY2025?</li>
+      <li>How have the rankings among eight selected agencies changed from FY2016 to FY2025?</li>
       <li>How has one agency's net cost grown or shrunk over the past decade?</li>
     </ul>
 
     <p>To answer these questions, we link three views. A treemap shows each agency's share of total net cost, a bump
-      chart shows how rankings shift over time, and a bar chart shows the yearly history of any agency the user selects.
+      chart shows how eight selected agencies rank against each other over time, and a bar chart shows the yearly history of any agency the user selects.
       Clicking an agency highlights it across all three views, so users can move from the big picture to the details of
       a single agency.</p>
 
@@ -103,6 +106,11 @@
         <div id="barchart"></div>
       </section>
     </div>
+
+    <!-- Data note -->
+    <p class="data-note"><strong>Data note:</strong> "Other" combines all remaining agencies, including some with
+      negative net costs, and is not ranked. Values are as first reported, not later restatements. VA's FY2022 jump
+      was mostly due to changes in actuarial assumptions.</p>
   </div>
 
   <!-- Your writeup goes here -->
@@ -152,17 +160,20 @@
         twice.</li>
       <li><strong>Merge agency names.</strong> Some agencies appear under more than one name. We map these to one short
         label each.</li>
-      <li><strong>Group small agencies.</strong> We keep the eight agencies with the largest net cost and combine the
-        rest into "Other," which keeps the color encoding readable.</li>
+      <li><strong>Group small agencies.</strong> We keep the eight agencies with the largest net cost in FY2025 and
+        combine the rest into "Other" in every year, which keeps the color encoding readable.</li>
     </ol>
 
     <p>After cleaning, the data has one row per agency group per year (9 groups * 10 years). We checked the results
       against our earlier Tableau prototype: the FY2025 total is about $7.3 trillion, led by HHS ($1,886B), SSA
       ($1,655B), and Defense ($1,237B).</p>
 
-    <p><strong>Limitations.</strong> A few small agencies have negative net cost. A treemap cannot draw negative areas,
-      so these are absorbed into "Other." Large jumps in some years, such as VA's spike in FY2022, come from changes in
-      actuarial assumptions rather than new spending. The data also does not include federal revenue, so we cannot show
+    <p><strong>Limitations.</strong> The bump chart ranks only the eight named agencies, so its ranks are not always
+      overall ranks. For example, Treasury is #5 in the chart for FY2022, but Education, which is part of "Other," had a
+      higher net cost that year. Some agencies in "Other" also have negative net cost, such as Education (-$77.6B) and
+      the Office of Personnel Management (-$75.5B) in FY2025. A treemap cannot draw negative areas, so these values are
+      included in the "Other" total. This lowers the total, so the "Other" block can look smaller than the positive
+      costs inside it. VA's spike in FY2022 came mostly from changes in actuarial assumptions. The data also does not include federal revenue, so we cannot show
       deficits.</p>
 
     <h2 class="section-heading">Task Analysis</h2>
@@ -222,7 +233,7 @@
     </div>
 
     <p>Our design focuses on the top three tasks. The treemap supports Task 1 by showing each agency's share of net cost
-      for the selected year. The bump chart supports Task 2 by showing how agency rankings change from FY2016 to FY2025.
+      for the selected year. The bump chart supports Task 2 by showing how the rankings among eight selected agencies change from FY2016 to FY2025.
       Clicking an agency highlights it in every view and fills in a bar chart of its net cost by year, which supports
       Task 3. Users can also complete Task 4 by selecting HHS and then Defense. Task 5 is out of scope because the
       Statements of Net Cost data does not include federal revenue.</p>
@@ -252,7 +263,7 @@
       changes:</p>
     <ul>
       <li>We narrowed the time range to FY2016–FY2025 so the bump chart is easier to read.</li>
-      <li>We limited distinct colors to the eight largest agencies and used one shared color scale in every view, so
+      <li>We limited distinct agency colors to the eight largest agencies in FY2025, with gray for "Other," and used one shared color scale in every view, so
         each agency is easy to recognize across charts.</li>
       <li>When an agency is selected, it keeps its color while all other agencies fade to gray. This keeps the focus on
         the selected agency without adding new colors.</li>

@@ -40,6 +40,66 @@ body { background: #f3f6fa; color: #243247; line-height: 1.7; }
   .navbar-brand { font-size: 1rem; }
 }
 
+/* Fork on GitHub ribbon via https://codepo8.github.io/css-fork-on-github-ribbon/# */
+#forkongithub a {
+  background: #00F;
+  color: #fff;
+  text-decoration: none;
+  font-family: arial, sans-serif;
+  text-align: center;
+  font-weight: bold;
+  padding: 5px 40px;
+  font-size: 1rem;
+  line-height: 1.4rem;
+  position: relative;
+  display: block;
+  transition: 0.5s;
+}
+#forkongithub a:hover { background: #118; color: #fff; }
+#forkongithub a::before, #forkongithub a::after {
+  content: "";
+  width: 100%;
+  display: block;
+  position: absolute;
+  top: 1px;
+  left: 0;
+  height: 1px;
+  background: #fff;
+}
+#forkongithub a::after { bottom: 1px; top: auto; }
+
+/* Diagonal ribbon in the top corner; it scrolls away so it doesn't cover the charts */
+@media screen and (min-width: 1000px) {
+  #forkongithub {
+    position: absolute;
+    display: block;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    z-index: 1050;
+    pointer-events: none;
+  }
+  #forkongithub a {
+    width: 250px;
+    position: absolute;
+    top: 45px;
+    right: -60px;
+    transform: rotate(45deg);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.8);
+    pointer-events: auto;
+  }
+  .navbar .page-shell { padding-right: 200px; }
+}
+
+/* Data note below the charts */
+.data-note {
+  max-width: 1000px;
+  margin: 24px auto 0;
+  font-size: .9rem;
+}
+
 /* Keep each chart with its heading as the panels wrap into rows. */
 .charts {
   display: flex;

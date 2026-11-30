@@ -103,7 +103,7 @@ function bumpChart() {
       .attr("x", -innerH / 2).attr("y", -margin.left + 10)
       .attr("text-anchor", "middle")
       .style("font", "11px sans-serif").style("fill", "#555")
-      .text("Rank by net cost");
+      .text("Rank among these 8 agencies");
 
     // Selected year marker
     yearMarker = g.append("g").attr("class", "year-marker");

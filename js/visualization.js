@@ -26,7 +26,7 @@
     dispatcher.on("selectAgency.legend", () => myLegend.highlight());
 
     const firstYear = d3.min(data, (d) => d.year);
-    d3.select("#bumpchart-title").text(`Agency rank by net cost, FY${firstYear}–FY${latestYear}`);
+    d3.select("#bumpchart-title").text(`Net cost rank among 8 selected agencies, FY${firstYear}–FY${latestYear}`);
 
     const myBumpChart = bumpChart();
     myBumpChart("#bumpchart", data);
