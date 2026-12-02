@@ -128,8 +128,71 @@
 
     <h2 class="section-heading">Visualization explanation</h2>
 
-    <p><em>Final visualization screenshots (PNG images), design justifications, UI walk-through, and linked presentation
-        slides.</em></p>
+    <p>Our page has three linked views that share one fiscal year and one selected agency. The screenshots below show
+      the visualization with Health and Human Services (HHS) selected in FY2025.</p>
+
+    <h3 class="h5 fw-semibold mt-4">How to use it</h3>
+    <ol>
+      <li><strong>Pick a year.</strong> Drag the fiscal year slider at the top. You can also click a year label or drag
+        the dashed line in the bump chart, or click a bar in the bar chart.</li>
+      <li><strong>Pick an agency.</strong> Click a block in the treemap, a line in the bump chart, or a name in the
+        legend. The agency stays in color in every view, and the other agencies turn gray.</li>
+      <li><strong>Get details.</strong> Hover over a bump chart point or a bar to see the exact net cost. Bump chart
+        points also show the agency's share of the total and its rank.</li>
+      <li><strong>Clear the selection.</strong> Click the "Selected" chip next to the slider, click the same agency
+        again, or click a blank part of the page.</li>
+    </ol>
+
+    <h3 class="h5 fw-semibold mt-4">Treemap: share of the total</h3>
+    <figure class="figure">
+      <img src="images/treemap-hhs.png" class="figure-img img-fluid rounded-3 border"
+        alt="Treemap of FY2025 net cost with HHS selected in yellow and all other agencies in gray">
+      <figcaption class="figure-caption">The treemap for FY2025 with HHS selected.</figcaption>
+    </figure>
+    <p>A treemap shows how each agency's net cost fits into the year's total. The area of each block shows its net cost,
+      so large agencies stand out right away. Blocks with enough room are labeled with the agency's name and amount. Each agency keeps the
+      same color in every view. Agencies with negative net cost are included in "Other," because a treemap can't show
+      negative areas.</p>
+
+    <h3 class="h5 fw-semibold mt-4">Bump chart: rank over time</h3>
+    <figure class="figure">
+      <img src="images/bump-chart-hhs.png" class="figure-img img-fluid rounded-3 border"
+        alt="Bump chart of rank among 8 selected agencies from FY2016 to FY2025 with the HHS line highlighted">
+      <figcaption class="figure-caption">The bump chart with HHS selected. The dashed line marks the selected
+        year.</figcaption>
+    </figure>
+    <p>The bump chart shows how the eight named agencies rank against each other in each year, with #1 at the top.
+      Position makes changes in rank easy to see, such as VA's jump to #1 in FY2022. Classmates said our first sketch of
+      this chart was cluttered, so only the top five agencies in FY2025 start in color, and the rest are gray. We also
+      label each line at its end instead of using a separate legend. "Other" is not ranked because it combines many
+      agencies.</p>
+
+    <h3 class="h5 fw-semibold mt-4">Bar chart: net cost by year</h3>
+    <figure class="figure">
+      <img src="images/bar-chart-hhs.png" class="figure-img img-fluid rounded-3 border"
+        alt="Bar chart of HHS net cost from FY2016 to FY2025 with the FY2025 bar highlighted">
+      <figcaption class="figure-caption">The bar chart for HHS, with FY2025 highlighted.</figcaption>
+    </figure>
+    <p>The bar chart shows the size of each year's net cost. With no agency selected, it shows the total for all
+      agencies. With an agency selected, it shows that agency's net cost. Every agency uses the same $0–$2,000B scale,
+      so switching agencies doesn't change the scale. The selected year is filled in color, and the other years are
+      gray.</p>
+
+    <h3 class="h5 fw-semibold mt-4">Design choices across views</h3>
+    <ul>
+      <li><strong>Linked selection.</strong> One click updates all three views, so users can move from the big picture
+        to one agency without losing their place.</li>
+      <li><strong>Consistent color.</strong> Each agency has one color across the page. When nothing is selected, the
+        total bars use dark gray so they don't look like VA's blue.</li>
+      <li><strong>Focus with gray.</strong> Graying out unselected agencies keeps them visible for comparison while the
+        selected agency stands out.</li>
+      <li><strong>Data note.</strong> A short note below the charts explains "Other," restatements, and VA's FY2022
+        jump, so users don't misread those values.</li>
+    </ul>
+
+    <p>Our presentation slides are available on <a
+        href="https://docs.google.com/presentation/d/1acv1AIAyczdbIFw8MWEtk2k1uI4LAKlXdewuLXd5tg0/edit?usp=sharing">Google
+        Slides</a>.</p>
 
     <h2 id="analysis" class="section-heading">Data Analysis</h2>
 
@@ -275,9 +338,33 @@
 
     <h2 class="section-heading">Conclusion</h2>
 
-    <p><em>Short summary of work completed and areas for improvement/future-work.</em></p>
+    <p>We built an interactive website that turns the Treasury's Statements of Net Cost into three linked views. Users
+      can see each agency's share of the total, how the largest agencies rank over time, and how one agency's net cost
+      changed from FY2016 to FY2025.</p>
 
-    <p><em>Expectation: Meaningfully wraps up project and has good future directions.</em></p>
+    <p><strong>What we found.</strong></p>
+    <ul>
+      <li>Total net cost grew from about $4.4 trillion in FY2016 to $7.3 trillion in FY2025. It peaked at about $9.1
+        trillion in FY2022.</li>
+      <li>HHS had the highest net cost every year except FY2022. Its net cost grew from $1,074B to $1,886B.</li>
+      <li>In FY2022, VA passed HHS for the top spot. About $1.5 trillion of VA's $1.9 trillion net cost that year came
+        from changes in actuarial assumptions, so a high net cost doesn't always mean more spending.</li>
+      <li>Interest on Debt grew from $273B in FY2016 to $987B in FY2025, more than three times as much.</li>
+      <li>In FY2025, HHS, SSA, Defense, and Interest on Debt made up about 79% of total net cost.</li>
+    </ul>
+
+    <p><strong>Limitations.</strong> The bump chart ranks only eight named agencies, so its ranks aren't always overall
+      ranks. Combining smaller agencies and negative costs into "Other" makes that group harder to interpret. Our data
+      covers net cost, not revenue, so the site can't show deficits.</p>
+
+    <p><strong>Future work.</strong></p>
+    <ul>
+      <li>Show how much of each agency's net cost comes from changes in assumptions, so users can separate estimate
+        changes from spending.</li>
+      <li>Let users open "Other" to see the agencies inside it.</li>
+      <li>Add earlier years and revenue data to give more context.</li>
+      <li>Run more usability tests with members of the public.</li>
+    </ul>
 
 
     <h2 class="section-heading">Acknowledgments</h2>
