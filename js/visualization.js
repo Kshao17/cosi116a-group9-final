@@ -1,5 +1,6 @@
-// Immediately Invoked Function Expression to limit access to our
-// variables and prevent
+// Immediately Invoked Function Expression to keep our variables out of the
+// global scope. Loads the data, builds every chart and control, and links them
+// through the shared state in state.js.
 (() => {
   loadNetCostData("data/net_cost.csv").then((data) => {
 
