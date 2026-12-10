@@ -1,74 +1,65 @@
-# U.S. Federal Agency Net Cost, COSI 116A F26 Team 9
+# Project Team 9: U.S. Federal Agency Net Cost, COSI 116A F26
 
 **Live site:** https://kshao17.github.io/cosi116a-group9-final/
 
 Brandon Zhao, Yiqi Shao, Viridia Weiss
 
-## Hosting Your Project
+COSI 116A: Information Visualization, Fall 2026. Prof. Dylan Cashman, Brandeis University.
 
-Your project is a static website: `index.html` plus the files it loads. At the end of the semester, if you would like your project hosted publicly, let the instructor know and we will upload it to a Brandeis COSI web address.
+## About the project
 
-## Setup
+An interactive D3 visualization of how U.S. federal net cost is divided among agencies, and how that changed from FY2016 to FY2025. Three linked views share one selected fiscal year and one selected agency:
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
+- **Treemap:** each agency's share of total net cost for the selected year.
+- **Bump chart:** how eight named agencies rank against each other by net cost each year.
+- **Bar chart:** net cost by year, for all agencies or for the selected agency.
 
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
+## How to use it
 
-1. `CD` or open a terminal / command prompt window into the cloned folder.
+1. **Pick a year** with the fiscal year slider. You can also click a year label or drag the dashed line in the bump chart, or click a bar in the bar chart.
+2. **Pick an agency** by clicking a treemap block, a bump chart line, or a legend item. It stays in color in every view, and the rest turn gray.
+3. **Hover** over a bump chart point or a bar to see exact values.
+4. **Clear the selection** with the "Selected" chip, by clicking the same agency again, or by clicking a blank part of the page.
 
-1. Start a simple python webserver. E.g., one of these commands:
-   - `python -m http.server 8000`
-   - `python3 -m http.server 8000`
-   - `py -m http.server 8000`
-     If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
+## Run it locally
 
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
+The page loads its data with `d3.csv`, so it must be served over HTTP rather than opened as a file.
 
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
+1. Clone this repository and open a terminal in the project folder.
+2. Start a local web server, for example:
+   - `python -m http.server 8000` (or `python3` / `py` depending on your system)
+3. Open http://localhost:8000 in Chrome or Firefox.
 
-## Root Files
+No build step or package install is needed. D3 v7 is included in `lib/`, and Bootstrap is loaded from a CDN.
 
-- `README.md` is this explanatory file for the repo.
+## Data
 
-- `index.html` contains the main website content. It includes comments surrounded by `<!--` and `-->` to help guide you through making your edits.
+- **Source:** U.S. Treasury, [Statements of Net Cost](https://fiscaldata.treasury.gov/datasets/u-s-government-financial-report/statements-of-net-cost), part of the Financial Report of the U.S. Government.
+- **File:** `data/net_cost.csv`, the dataset as downloaded.
+- **Cleaning:** all data processing happens in the browser in `js/data.js`. It keeps only rows where the statement fiscal year matches the report's fiscal year (removing restated duplicates), drops total and subtotal rows, maps agency names to short labels, groups every agency outside the eight largest in FY2025 into "Other," and sums net cost by year and agency. There are no separate scraping or preprocessing scripts.
 
-- `style.css` contains the CSS.
+## Project structure
 
-- `LICENCE` is your source code license.
+| Path | Contents |
+|---|---|
+| `index.html` | The web page: writeup sections, chart containers, and script tags |
+| `style.css` | Page and chart styles (Bootstrap provides the base layout) |
+| `js/data.js` | Loads and cleans the CSV; agency list and shared color scale |
+| `js/state.js` | Shared selected agency and year, and the events that link the views |
+| `js/visualization.js` | Creates every chart and control and connects them to the shared state |
+| `js/treemap.js` | Treemap of each agency's share for the selected year |
+| `js/bumpchart.js` | Bump chart of rank among eight named agencies |
+| `js/barchart.js` | Bar chart of net cost by year |
+| `js/legend.js` | Shared color legend (click to select an agency) |
+| `js/slider.js` | Fiscal year slider |
+| `js/selectionchip.js` | "Selected: X ×" chip that clears the selection |
+| `js/tooltip.js` | Shared hover tooltip |
+| `data/` | The net cost CSV |
+| `images/` | Screenshots used on the page |
+| `files/` | Demo video (`demo.mp4`) |
+| `lib/` | D3 v7 |
+| `favicons/` | Course favicons |
 
-## Folders
+## Credits
 
-Each folder has an explanatory `README.md` file
-
-- `data` is where you will put your data files.
-
-- `favicons` contains the favicons for the course projects. You shouldn't change anything here.
-
-- `files` will contain your slides (PDF) and video (MP4).
-
-- `images` will contain your screenshots, diagrams, and photos.
-
-- `js` will contain all JavaScript files you write.
-  - `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
-
-- `lib` will contain any JavaScript library you use. It currently includes D3.
-
-## Workflow
-
-As you work with your team, you may have issues merging your changes. We recommend you pick one member of the team to be the project manager and deal with merging any pull requests.
-
-Instead of all working directly out of the main branch, you can try adopting a Git branching model for development. See, e.g., [this article by Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/).
-
-## Grading
-
-Make sure to check these aspects of your work, which are important for every submission:
-
-- Coding was done properly:
-  - Your code was regularly committed and not edited via the GitHub user interface online.
-  - You have clear, commented, and validated code.
-  - Your web page loads properly and looks as expected in the latest Firefox and Chrome browsers.
-  - Any code from other sources (modified or copied straight) is acknowledged.
-
-- Your visualization works as required:
-  - Styles are consistent across views.
-  - None of the visualizations change size or move on the screen as you interact with them.
+Code sources, libraries, and AI use are credited in the Acknowledgments section of the web page. The project started from the [COSI 116A final project template](https://github.com/COSI116A-Brandeis-Infovis/COSI-116A-Final-Project-Template). See `LICENSE` for the license.

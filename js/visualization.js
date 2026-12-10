@@ -2,7 +2,6 @@
 // variables and prevent
 (() => {
   loadNetCostData("data/net_cost.csv").then((data) => {
-    console.log("Cleaned rows:", data.length, data.slice(0, 5));
 
     const latestYear = d3.max(data, (d) => d.year);
     state.selectedYear = latestYear; // slider starts at the latest year

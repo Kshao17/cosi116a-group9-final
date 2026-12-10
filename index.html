@@ -46,7 +46,7 @@
   <div class="content-column container">
 
     <p class="text-primary fw-semibold small text-uppercase mb-3">COSI 116A · Team 9 · FY2016–2025</p>
-    <h1 class="display-4 fw-bold mb-4">U.S. Federal Agency Net Cost</h1>
+    <h1 class="display-4 fw-bold mb-4">Project Team 9: U.S. Federal Agency Net Cost, COSI 116A F26</h1>
 
     <p><strong>Brandon Zhao</strong>, <strong>Yiqi Shao</strong>, <strong>Viridia Weiss</strong></p>
 
@@ -60,7 +60,9 @@
     <p>The U.S. federal government reports trillions of dollars in net cost every year, but the official financial
       reports are long tables that are hard for the public to read. Voters, students, and journalists often hear that
       "most of the budget goes to a few agencies" without an easy way to see which agencies those are or how that has
-      changed over time.</p>
+      changed over time. This matters because people are often asked to judge proposals to cut or grow federal
+      programs, and it is hard to do that without knowing how large each agency is compared with the rest of the
+      government.</p>
 
     <p>Our visualization is built for members of the public who want a quick, clear picture of where federal money goes.
       It answers three main questions:</p>
@@ -300,6 +302,15 @@
       Task 3. Users can also complete Task 4 by selecting HHS and then Defense. Task 5 is out of scope because the
       Statements of Net Cost data does not include federal revenue.</p>
 
+    <p>The order of the tasks follows how a typical user explores the data. They start with the big picture for one
+      year, then look at how the largest agencies change over time, and finally focus on a single agency. The shared
+      year slider and linked selection let users move through these steps without losing their place.</p>
+
+    <p>At the high level, every task is a discover task: users usually do not arrive with one answer in mind, but explore
+      to find patterns, such as which agencies grew fastest or when rankings changed. Lower-level identify and compare
+      tasks support this. Tooltips let users look up exact values, and switching the selection lets them compare one
+      agency with another.</p>
+
     <h2 class="section-heading">Design Process</h2>
 
     <p>Our design went through several rounds of sketching and revision.</p>
@@ -332,8 +343,16 @@
       <li>We placed a shared color legend above the charts, and clicking an agency in the legend selects it too.</li>
     </ul>
 
-    <p>We plan to run usability tests with classmates once all three views are linked, and we will describe the feedback
-      and resulting changes here.</p>
+    <p><strong>Feedback and changes.</strong> Classmates reviewed our final sketch during peer review, and we used their
+      comments to guide the final version:</p>
+    <ul>
+      <li>Reviewers said the ranking chart looked cluttered and made it hard to draw conclusions. We now show only the
+        top five agencies in color, label each line directly, and mark the selected year with a dashed line.</li>
+      <li>One reviewer noted that selecting an agency mainly showed a new chart. We made the selection highlight the
+        agency in every view and added a chip that clears it.</li>
+      <li>Another reviewer suggested colors that relate to each agency. We kept one consistent palette so each agency is
+        easy to follow across views, and we could revisit agency-specific colors in the future.</li>
+    </ul>
 
 
     <h2 class="section-heading">Conclusion</h2>
@@ -368,9 +387,6 @@
 
 
     <h2 class="section-heading">Acknowledgments</h2>
-
-    <p><em>List here where any code, packages/libraries, text, images, designs, slides, etc. that you leverage come
-        from. Include any use of LLMs and AIs.</em></p>
 
     <ul>
       <li><a href="https://getbootstrap.com/">Bootstrap</a> for responsive layout and page styling.</li>

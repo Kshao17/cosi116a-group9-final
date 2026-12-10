@@ -25,7 +25,6 @@ function loadNetCostData(path) {
     const REPORT_YEAR = cols.find(c => /fiscal.?year/i.test(c) && c !== STMT_YEAR);
     const AGENCY = find(/agency/i);
     const NET_COST = find(/net.?cost/i);
-    console.log("Columns used:", { STMT_YEAR, REPORT_YEAR, AGENCY, NET_COST });
 
     const toNum = v => +String(v).replace(/[$,\s]/g, "");
 
